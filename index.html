@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 World Predictions Bingo — AI 2027 × Moonshots × Fourth Turning</title>
+  <meta name="description" content="Build, share, and track your 2027 World Predictions Bingo Card using curated forecasts from AI 2027, Moonshots Podcast, The Fourth Turning, Key Wildcard Players, and the Conspiracy Desk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">2027</div>
+        <div>
+          <h1>2027 Predictions Bingo</h1>
+          <p>AI 2027 · Moonshots · Fourth Turning · Wildcard Players · Chaos</p>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist" aria-label="App Mode">
+        <button id="btn-mode-build" class="mode-btn active" role="tab" aria-selected="true">
+          🛠️ Build Card
+        </button>
+        <button id="btn-mode-play" class="mode-btn" role="tab" aria-selected="false">
+          🎯 Play &amp; Track 2027
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-share" class="btn btn-primary" title="Copy shareable link with your exact card & stamps">
+          🔗 Share Card Link
+        </button>
+        <button id="btn-png" class="btn" title="Download high-res PNG image of your card">
+          🖼️ Save PNG
+        </button>
+        <button id="btn-print" class="btn" title="Print your 2027 bingo card">
+          🖨️ Print
+        </button>
+        <button id="btn-theme" class="btn btn-icon" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+          ☀️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace" class="workspace">
+    <!-- LEFT / MAIN: 5x5 BINGO BOARD -->
+    <section class="board-panel">
+      <div class="card-meta-bar">
+        <div class="player-identity">
+          <input
+            id="card-name-input"
+            class="input-inline"
+            type="text"
+            maxlength="42"
+            placeholder="Your Name / Card Title..."
+            aria-label="Player name or card title"
+          />
+        </div>
+        <div class="card-stats">
+          <span class="stat-pill" id="stat-filled">Filled: <strong>0/24</strong></span>
+          <span class="stat-pill" id="stat-stamped">Stamped: <strong>1/25</strong></span>
+          <span class="stat-pill" id="stat-bingos">BINGOs: <strong>0</strong></span>
+        </div>
+      </div>
+
+      <div id="preset-strip" class="preset-strip">
+        <span class="preset-label">Quick Mix:</span>
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="bingo-letters" aria-hidden="true">
+        <div class="bingo-letter">2</div>
+        <div class="bingo-letter">0</div>
+        <div class="bingo-letter">2</div>
+        <div class="bingo-letter">7</div>
+        <div class="bingo-letter">!</div>
+      </div>
+
+      <div id="bingo-grid" class="bingo-grid" role="grid" aria-label="2027 Bingo Card">
+        <!-- 25 cells populated by JS -->
+      </div>
+
+      <div class="board-footer-bar">
+        <p id="board-hint" class="board-hint">
+          Click predictions on the right to fill your board, or drag tiles to reorder. Click center to customize FREE SPACE.
+        </p>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="btn-fill-rest" class="btn btn-sm" title="Fill empty squares with random predictions">✨ Fill Empty</button>
+          <button id="btn-shuffle" class="btn btn-sm" title="Shuffle current tiles on the board">🔀 Shuffle</button>
+          <button id="btn-clear" class="btn btn-sm btn-danger" title="Clear all 24 squares">🗑️ Clear</button>
+          <button id="btn-export-json" class="btn btn-sm" title="Download JSON backup">⬇️ JSON</button>
+          <button id="btn-import-json" class="btn btn-sm" title="Import JSON backup">⬆️ Import</button>
+          <input id="file-import-json" type="file" accept=".json" hidden />
+        </div>
+      </div>
+
+      <div class="saved-cards-bar" id="saved-cards-bar">
+        <span class="preset-label">Saved Cards:</span>
+        <select id="saved-cards-select" class="spice-select" aria-label="Switch saved card"></select>
+        <button id="btn-new-card" class="btn btn-sm">➕ New Card</button>
+        <button id="btn-delete-card" class="btn btn-sm btn-danger">Delete</button>
+      </div>
+    </section>
+
+    <!-- RIGHT: PREDICTION BANK EXPLORER (BUILD MODE) -->
+    <aside class="bank-panel" aria-label="Prediction Bank">
+      <div class="bank-header">
+        <h2>📚 2027 Prediction Bank <span id="bank-count" style="color:var(--text-muted); font-weight:600; font-size:0.82rem;"></span></h2>
+        <button id="btn-open-custom" class="btn btn-sm btn-primary">➕ Custom</button>
+      </div>
+
+      <div class="search-row">
+        <input
+          id="bank-search"
+          class="search-input"
+          type="search"
+          placeholder="Search AI 2027, Jensen, Putin, aliens, Tony Robbins..."
+          aria-label="Search predictions"
+        />
+        <select id="spice-filter" class="spice-select" aria-label="Filter by spice level">
+          <option value="all">All Spice</option>
+          <option value="plausible">🟢 Plausible</option>
+          <option value="spicy">🟠 Spicy</option>
+          <option value="wildcard">🟣 Wildcard</option>
+          <option value="unhinged">🔴 Unhinged</option>
+        </select>
+      </div>
+
+      <div id="category-pills" class="filter-pills">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="player-subbar" class="player-subbar hidden">
+        <!-- Populated by JS when Key Players category is active -->
+      </div>
+
+      <div id="bank-list" class="bank-list">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+  </main>
+
+  <!-- TILE INSPECT / STAMP MODAL -->
+  <div id="tile-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tile-modal-title">
+    <div class="modal">
+      <h3 id="tile-modal-title">Prediction Details</h3>
+      <p id="tile-modal-sub" class="modal-sub"></p>
+
+      <div id="tile-modal-tags" class="bank-item-tags" style="margin-bottom:14px;"></div>
+
+      <div id="free-space-editor" class="form-group" style="display:none;">
+        <label for="free-space-input">Customize Free Space Text</label>
+        <input id="free-space-input" class="form-control" type="text" maxlength="70" />
+        <div id="free-space-chips" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
+      </div>
+
+      <div id="stamp-fields">
+        <div class="form-group">
+          <label for="stamp-date-input">Date It Happened (Optional)</label>
+          <input id="stamp-date-input" class="form-control" type="date" />
+        </div>
+        <div class="form-group">
+          <label for="stamp-note-input">Receipts / News Link / Note (Optional)</label>
+          <textarea id="stamp-note-input" class="form-control" rows="2" placeholder="Paste article URL or quick note on what went down..."></textarea>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-modal-close" class="btn">Close</button>
+        <button id="btn-modal-remove" class="btn btn-danger" style="display:none;">Remove From Card</button>
+        <button id="btn-modal-save-free" class="btn btn-primary" style="display:none;">Save Free Space</button>
+        <button id="btn-modal-toggle-stamp" class="btn btn-success">✓ Mark as Happened!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM PREDICTION MODAL -->
+  <div id="custom-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="modal">
+      <h3 id="custom-modal-title">➕ Add Your Own 2027 Prediction</h3>
+      <p class="modal-sub">Got a wild hunch or inside joke for your group? Add it to your card and share it in your link!</p>
+
+      <div class="form-group">
+        <label for="custom-title">Prediction Title (short &amp; punchy)</label>
+        <input id="custom-title" class="form-control" type="text" maxlength="90" placeholder="e.g. AI writes a #1 Billboard hit under a fake persona" />
+      </div>
+
+      <div class="form-group">
+        <label for="custom-category">Category</label>
+        <select id="custom-category" class="form-control">
+          <option value="ai2027">🤖 AI 2027</option>
+          <option value="moonshots">🚀 Moonshots &amp; Abundance</option>
+          <option value="fourth-turning">🌀 Fourth Turning</option>
+          <option value="players">🎭 Key Players</option>
+          <option value="conspiracy" selected>🛸 Wild &amp; Unhinged</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="custom-spice">Spice Level</label>
+        <select id="custom-spice" class="form-control">
+          <option value="plausible">🟢 Plausible</option>
+          <option value="spicy">🟠 Spicy</option>
+          <option value="wildcard" selected>🟣 Wildcard</option>
+          <option value="unhinged">🔴 Unhinged</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="custom-detail">Context / Why It Could Happen (optional)</label>
+        <textarea id="custom-detail" class="form-control" rows="2" placeholder="Optional background or resolution criteria..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-custom-cancel" class="btn">Cancel</button>
+        <button id="btn-custom-save" class="btn btn-primary">Add to Card</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
