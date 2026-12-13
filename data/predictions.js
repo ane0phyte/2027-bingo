@@ -212,11 +212,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'ai18',
-    title: 'AI Deepfake Scandal Derails a Major Election or Treaty',
+    title: 'AI Deepfake Scandal Derails a National Election',
     category: 'ai2027',
     spice: 'plausible',
     source: 'AI 2027 / Risk Forecasts',
-    detail: 'An indistinguishable real-time AI video/audio impersonation of a world leader causes a brief market crash or diplomatic crisis.'
+    detail: 'An indistinguishable real-time AI video/audio impersonation of a candidate triggers an official investigation or election disruption.'
   },
 
   // =========================================================
@@ -272,19 +272,19 @@ export const PREDICTIONS = [
   },
   {
     id: 'ms07',
-    title: 'Major Cancer Vaccine or Remission Breakthrough',
+    title: 'Personalized mRNA Cancer Vaccine Clears Phase 3 Trial',
     category: 'moonshots',
     spice: 'plausible',
     source: 'Moonshots / Life Force',
-    detail: 'Personalized mRNA + AI-targeted cancer immunotherapy reports dramatic Phase 3 survival gains across multiple solid tumors.'
+    detail: 'An AI-targeted personalized mRNA cancer immunotherapy reports landmark Phase 3 survival gains across solid tumors.'
   },
   {
     id: 'ms08',
-    title: 'AI Discovers Breakthrough Solid-State Battery or Catalyst',
+    title: 'AI Discovers a Commercial 2x-Density Solid-State Battery',
     category: 'moonshots',
     spice: 'plausible',
     source: 'Solve Everything (Phase 1)',
-    detail: 'Automated materials-science AI unveils a lab-verified 2x energy-density battery or cheap carbon-capture / green-hydrogen catalyst.'
+    detail: 'Automated materials-science AI unveils a lab-verified solid-state battery chemistry with double the energy density of current EV packs.'
   },
   {
     id: 'ms09',
@@ -328,11 +328,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'ms14',
-    title: 'Brain-Computer Interface Lets Paralyzed Patient Walk or Type at 100 WPM',
+    title: 'Brain-Computer Interface Enables 100 WPM Thought-to-Speech',
     category: 'moonshots',
     spice: 'plausible',
     source: 'Moonshots / Neuralink & Rivals',
-    detail: 'Next-gen BCI clinical trials achieve seamless wireless thought-to-speech or motor restoration at near-natural human speed.'
+    detail: 'Next-gen wireless BCI clinical trials achieve real-time thought-to-speech output at 100+ words per minute.'
   },
 
   // =========================================================
@@ -364,11 +364,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'ft04',
-    title: 'Critical Power Grid or Banking Cyber Blackout (24h+)',
+    title: 'Major Regional Power Grid Cyber Blackout Lasts 24+ Hours',
     category: 'fourth-turning',
     spice: 'spicy',
     source: 'Fourth Turning (Infrastructure)',
-    detail: 'A state-sponsored or AI-assisted cyberattack knocks out a major regional power grid, telecom network, or payment rail for over 24 hours.'
+    detail: 'A state-sponsored or AI-assisted cyberattack knocks out a major regional electric grid for over 24 consecutive hours.'
   },
   {
     id: 'ft05',
@@ -388,19 +388,19 @@ export const PREDICTIONS = [
   },
   {
     id: 'ft07',
-    title: 'Gold Passes $4,000/oz or Sovereign BTC Reserve Expands',
+    title: 'Gold Surges Past $6,000/oz Record High',
     category: 'fourth-turning',
-    spice: 'plausible',
+    spice: 'spicy',
     source: 'Fourth Turning / Debt Cycle',
-    detail: 'Flight from fiat debt drives gold to historic highs or prompts multiple G20 nations to formally hold Bitcoin in strategic reserves.'
+    detail: 'After peaking above $5,500 in early 2026 and cooling near $3,750, renewed fiscal and inflation fears drive spot gold past $6,000/oz.'
   },
   {
     id: 'ft08',
-    title: 'Major Bank Failure or Commercial Real Estate Bailout',
+    title: 'Major U.S. Bank Failure Triggers Emergency Fed Bailout',
     category: 'fourth-turning',
     spice: 'plausible',
     source: 'Fourth Turning (Crisis Era)',
-    detail: 'Another regional banking or private-credit contagion forces emergency Fed liquidity facilities.'
+    detail: 'Commercial real estate or private-credit losses topple a major U.S. bank, forcing emergency Federal Reserve liquidity intervention.'
   },
   {
     id: 'ft09',
@@ -451,12 +451,12 @@ export const PREDICTIONS = [
   },
   {
     id: 'p_jen02',
-    title: 'Nvidia Hit With DOJ Export-Control Indictment or $10B+ Fine',
+    title: 'Nvidia Hit With $10B+ DOJ Export-Control Penalty',
     category: 'players',
     player: 'jensen',
     spice: 'spicy',
     source: 'Wildcard: Jensen Huang',
-    detail: 'Congressional probes into billions in smuggled AI chips escalate into landmark federal penalties or a court-appointed monitor at Nvidia.'
+    detail: 'Federal probes into smuggled AI chips escalate into a landmark $10B+ DOJ fine or settlement against Nvidia.'
   },
   {
     id: 'p_jen03',
@@ -489,21 +489,21 @@ export const PREDICTIONS = [
   // --- ELON MUSK ---
   {
     id: 'p_elo01',
-    title: 'Elon Merges xAI With Tesla or X Into Mega-Entity',
+    title: 'Elon Musk Merges xAI With Tesla',
     category: 'players',
     player: 'elon',
     spice: 'spicy',
     source: 'Wildcard: Elon Musk',
-    detail: 'To consolidate compute, robotics, and distribution, Musk announces a blockbuster merger or formal corporate umbrella across his AI empire.'
+    detail: 'To unify frontier AI compute, FSD, and Optimus robotics under one roof, Musk formally merges xAI into Tesla.'
   },
   {
     id: 'p_elo02',
-    title: 'Starship Completes Orbital Refueling & Uncrewed Mars/Moon Flight',
+    title: 'Starship Completes First In-Orbit Propellant Refueling',
     category: 'players',
     player: 'elon',
     spice: 'plausible',
     source: 'Wildcard: Elon Musk',
-    detail: 'SpaceX nails in-orbit cryogenic propellant transfer and sends an uncrewed Starship toward the Moon or Mars.'
+    detail: 'SpaceX successfully demonstrates ship-to-ship cryogenic propellant transfer in Earth orbit, unlocking deep-space lunar missions.'
   },
   {
     id: 'p_elo03',
@@ -525,32 +525,32 @@ export const PREDICTIONS = [
   },
   {
     id: 'p_elo05',
-    title: 'Elon & Trump Have Either a Nuclear Feud OR Surprise Mega-Alliance',
+    title: 'Elon Musk & Donald Trump Have a Full-Blown Public Feud',
     category: 'players',
     player: 'elon',
     spice: 'plausible',
     source: 'Wildcard: Elon Musk',
-    detail: 'One viral post flips Washington: either a dramatic public breakup over tariffs/AI policy, or a joint announcement reshaping federal tech.'
+    detail: 'After distancing himself from MAGA in late 2026, Musk clashes openly with Trump on X and Truth Social over AI, tariffs, or federal contracts.'
   },
   {
     id: 'p_elo06',
-    title: 'SpaceX / Starlink IPO Breaks Every Market Record',
+    title: 'SpaceX Launches First Orbital AI Data-Center Satellites',
     category: 'players',
     player: 'elon',
-    spice: 'spicy',
+    spice: 'plausible',
     source: 'Wildcard: Elon Musk',
-    detail: 'Starlink (or SpaceX itself) goes public at the largest valuation in stock market history.'
+    detail: 'Following SpaceX’s 2026 IPO (SPCX) and FCC "Starmind" approval, SpaceX deploys its first operational AI compute satellites into orbit.'
   },
 
   // --- SAM ALTMAN ---
   {
     id: 'p_alt01',
-    title: 'OpenAI Goes Public at $500B+ Valuation',
+    title: 'OpenAI Completes $1.5T+ IPO in 2027',
     category: 'players',
     player: 'altman',
     spice: 'plausible',
     source: 'Wildcard: Sam Altman',
-    detail: 'Sam Altman rings the bell on the biggest AI IPO ever—or faces a chaotic valuation reality check on day one.'
+    detail: 'After delaying its 2026 debut and raising at $1.25T, Sam Altman rings the bell on a blockbuster $1.5T+ OpenAI public offering.'
   },
   {
     id: 'p_alt02',
@@ -798,12 +798,12 @@ export const PREDICTIONS = [
   // --- OTHER WILDCARDS (Xi, Dario, Demis, Zuck) ---
   {
     id: 'p_oth01',
-    title: 'Anthropic Hits $25B+ ARR or Refuses Pentagon Autonomous-Weapons Deal',
+    title: 'Anthropic Surpasses $150B Annualized Revenue (ARR)',
     category: 'players',
     player: 'others',
-    spice: 'plausible',
+    spice: 'spicy',
     source: 'Wildcard: Dario Amodei',
-    detail: 'Dario Amodei’s "Machines of Loving Grace" thesis collides with Washington: either massive enterprise dominance or a high-profile red-line standoff.'
+    detail: 'Building on its explosive $81B ARR run rate and 2026 IPO, Anthropic nearly doubles again to cross $150B in annualized enterprise AI revenue.'
   },
   {
     id: 'p_oth02',
@@ -846,19 +846,19 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw02',
-    title: 'Non-Human Craft or Biologics Shown on Live Broadcast',
+    title: 'Verified Non-Human Craft Shown on Live TV Broadcast',
     category: 'conspiracy',
     spice: 'unhinged',
     source: 'Conspiracy Desk',
-    detail: 'Not blurry FLIR dots—actual high-res 4K footage or physical craft/biologics presented during a congressional hearing or press conference.'
+    detail: 'Not blurry FLIR dots—actual high-res 4K footage of a verified non-human craft presented during a congressional hearing or White House briefing.'
   },
   {
     id: 'cw03',
-    title: 'Jesus Returns (Or Viral "Second Coming" Breaks the Internet)',
+    title: 'Jesus Returns (The Literal Second Coming)',
     category: 'conspiracy',
     spice: 'unhinged',
     source: 'Conspiracy Desk',
-    detail: 'Either the literal Second Coming happens in 2027, OR a jaw-droppingly convincing viral phenomenon convinces millions for at least 48 hours.'
+    detail: 'The ultimate wildcard square: the literal Second Coming unfolds in 2027, rendering every other square on the board immediately irrelevant.'
   },
   {
     id: 'cw04',
@@ -886,11 +886,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw07',
-    title: 'First AI Officially Runs for Congress (Or Wins Local Seat)',
+    title: 'First AI Candidate Officially Files to Run for Congress',
     category: 'conspiracy',
     spice: 'wildcard',
     source: 'Conspiracy / Fun 2027',
-    detail: 'An AI candidate (via human proxy) files to run for public office and actually pulls double-digit polling or wins a local council race.'
+    detail: 'An AI candidate (via human ballot proxy) formally files FEC paperwork to run for the U.S. House or Senate.'
   },
   {
     id: 'cw08',
@@ -910,11 +910,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw10',
-    title: 'Lab-Grown Woolly Mammoth (or Dire-Wolf Sequel) Unveiled',
+    title: 'First Living Lab-Grown Woolly Mammoth Calf Unveiled',
     category: 'conspiracy',
     spice: 'plausible',
     source: 'Colossal / Moonshots',
-    detail: 'De-extinction biotech reveals a real, living mammoth-engineered calf—prompting immediate Jurassic Park memes worldwide.'
+    detail: 'De-extinction biotech unveils a real, living mammoth-engineered calf—prompting immediate Jurassic Park memes worldwide.'
   },
   {
     id: 'cw11',
@@ -926,11 +926,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw12',
-    title: 'Bitcoin Hits $250K *OR* Crashes 65% in One Weekend',
+    title: 'Bitcoin Surges Past $150,000 in a 2027 Comeback Rally',
     category: 'conspiracy',
     spice: 'spicy',
-    source: 'Polymarket / Chaos',
-    detail: 'Peak 2027 volatility: either the ultimate melt-up past a quarter-million or a jaw-dropping flash-crash weekend.'
+    source: 'Polymarket / Markets',
+    detail: 'Rebounding from its late-2026 slump near $48K, Bitcoin rips past $150,000 on renewed liquidity and institutional demand.'
   },
   {
     id: 'cw13',
@@ -950,11 +950,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw15',
-    title: 'Tech Billionaire Buys an Entire Island Nation or Sovereign Zone',
+    title: 'Tech Billionaire Charters a Sovereign "Network State" City',
     category: 'conspiracy',
     spice: 'wildcard',
     source: 'Conspiracy / Network State',
-    detail: 'A prominent founder strikes a deal to charter a semi-sovereign "Network State" city with its own AI & biotech laws.'
+    detail: 'A prominent founder strikes a formal deal with a host country to charter a semi-sovereign tech & biotech city.'
   },
   {
     id: 'cw16',
@@ -974,11 +974,11 @@ export const PREDICTIONS = [
   },
   {
     id: 'cw18',
-    title: 'AI Wins a Major Sports Betting / Wall Street Championship',
+    title: 'Autonomous AI Agent Wins a Live Wall Street Trading Championship',
     category: 'conspiracy',
     spice: 'plausible',
     source: 'Fun / Markets',
-    detail: 'An autonomous AI agent publicly crushes human pros in a live stock-picking or March Madness / World Cup prediction tournament.'
+    detail: 'An autonomous AI trading agent publicly beats top human fund managers in a verified real-money 2027 market competition.'
   }
 ];
 
