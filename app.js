@@ -6,6 +6,11 @@ import {
   PREDICTIONS,
   PRESETS
 } from './data/predictions.js';
+import {
+  encodeGroupToHash,
+  decodeGroupFromHash,
+  createGroupManager
+} from './group.js';
 
 const STORAGE_KEY = 'bingo2027_cards_v1';
 const THEME_KEY = 'bingo2027_theme_v1';
@@ -122,38 +127,65 @@ function encodeCardToHash(card) {
   return '#card=' + b64;
 }
 
-function tryLoadFromHash() {
-  const hash = window.location.hash || '';
-  if (!hash.startsWith('#card=')) return false;
+function decodeCardFromHash(hashOrUrl) {
+  if (typeof hashOrUrl !== 'string') return null;
+  const idx = hashOrUrl.indexOf('#card=');
+  if (idx === -1) return null;
   try {
-    let b64 = hash.slice(6).replace(/-/g, '+').replace(/_/g, '/');
+    let b64 = hashOrUrl.slice(idx + 6).trim().replace(/-/g, '+').replace(/_/g, '/');
     while (b64.length % 4) b64 += '=';
     const json = decodeURIComponent(escape(atob(b64)));
     const payload = JSON.parse(json);
-    if (!Array.isArray(payload.s) || payload.s.length !== 25) return false;
-
-    const imported = createEmptyCard(payload.n || 'Shared 2027 Card');
-    imported.freeText = payload.f || FREE_SPACE_SUGGESTIONS[0];
-    imported.slots = payload.s;
-    imported.slots[CENTER_IDX] = 'FREE';
-    imported.stamps = payload.m || { [CENTER_IDX]: { stamped: true, date: '', note: '' } };
-    imported.stamps[CENTER_IDX] = { stamped: true, date: '', note: '' };
-    imported.custom = payload.c || {};
-
-    cards.unshift(imported);
-    activeCardId = imported.id;
-    saveState();
-    // Clean URL hash slightly or keep it
-    const filledCount = imported.slots.filter((x, i) => i !== CENTER_IDX && x).length;
-    if (filledCount === 24) {
-      setMode('play');
-    }
-    showToast(`Loaded "${imported.name}" from shared link!`);
-    return true;
+    if (!Array.isArray(payload.s) || payload.s.length !== 25) return null;
+    return payload;
   } catch (e) {
     console.warn('Invalid shared card hash:', e);
-    return false;
+    return null;
   }
+}
+
+function addImportedCard(payload) {
+  const imported = createEmptyCard(payload.n || 'Shared 2027 Card');
+  imported.freeText = payload.f || FREE_SPACE_SUGGESTIONS[0];
+  imported.slots = [...payload.s];
+  imported.slots[CENTER_IDX] = 'FREE';
+  imported.stamps = payload.m ? { ...payload.m } : { [CENTER_IDX]: { stamped: true, date: '', note: '' } };
+  imported.stamps[CENTER_IDX] = { stamped: true, date: '', note: '' };
+  imported.custom = payload.c ? { ...payload.c } : {};
+  cards.unshift(imported);
+  return imported;
+}
+
+function tryLoadFromHash() {
+  const hash = window.location.hash || '';
+  if (hash.startsWith('#group=')) {
+    const payloads = decodeGroupFromHash(hash);
+    if (!payloads || payloads.length === 0) return false;
+    // Import in reverse so order matches original
+    let firstImported = null;
+    for (let i = payloads.length - 1; i >= 0; i--) {
+      firstImported = addImportedCard(payloads[i]);
+    }
+    if (firstImported) activeCardId = firstImported.id;
+    saveState();
+    setMode('group');
+    showToast(`👥 Loaded ${payloads.length} cards from shared Group Arena link!`);
+    return true;
+  }
+
+  if (!hash.startsWith('#card=')) return false;
+  const payload = decodeCardFromHash(hash);
+  if (!payload) return false;
+
+  const imported = addImportedCard(payload);
+  activeCardId = imported.id;
+  saveState();
+  const filledCount = imported.slots.filter((x, i) => i !== CENTER_IDX && x).length;
+  if (filledCount === 24) {
+    setMode('play');
+  }
+  showToast(`Loaded "${imported.name}" from shared link!`);
+  return true;
 }
 
 // =========================================================
@@ -239,27 +271,33 @@ function setMode(newMode) {
   const ws = document.getElementById('workspace');
   const btnBuild = document.getElementById('btn-mode-build');
   const btnPlay = document.getElementById('btn-mode-play');
+  const btnGroup = document.getElementById('btn-mode-group');
+  const groupView = document.getElementById('group-view');
   const presetStrip = document.getElementById('preset-strip');
   const hint = document.getElementById('board-hint');
 
+  ws.classList.toggle('play-mode', mode === 'play');
+  ws.classList.toggle('group-mode', mode === 'group');
+  groupView.classList.toggle('hidden', mode !== 'group');
+
+  btnBuild.classList.toggle('active', mode === 'build');
+  btnBuild.setAttribute('aria-selected', String(mode === 'build'));
+  btnPlay.classList.toggle('active', mode === 'play');
+  btnPlay.setAttribute('aria-selected', String(mode === 'play'));
+  btnGroup.classList.toggle('active', mode === 'group');
+  btnGroup.setAttribute('aria-selected', String(mode === 'group'));
+
   if (mode === 'play') {
-    ws.classList.add('play-mode');
-    btnPlay.classList.add('active');
-    btnPlay.setAttribute('aria-selected', 'true');
-    btnBuild.classList.remove('active');
-    btnBuild.setAttribute('aria-selected', 'false');
     presetStrip.style.display = 'none';
     hint.textContent = 'Play Mode: Click any square as events happen in 2027 to stamp it, add date/receipts, and chase BINGO!';
+    renderBoard();
+  } else if (mode === 'group') {
+    groupManager.renderGroupView();
   } else {
-    ws.classList.remove('play-mode');
-    btnBuild.classList.add('active');
-    btnBuild.setAttribute('aria-selected', 'true');
-    btnPlay.classList.remove('active');
-    btnPlay.setAttribute('aria-selected', 'false');
     presetStrip.style.display = 'flex';
     hint.textContent = 'Build Mode: Click predictions on the right to add, click a board square to target/inspect, or drag tiles to reorder.';
+    renderBoard();
   }
-  renderBoard();
 }
 
 // =========================================================
@@ -305,6 +343,8 @@ function renderSavedCardsBar() {
     select.appendChild(opt);
   }
   document.getElementById('btn-delete-card').disabled = cards.length <= 1;
+  const badge = document.getElementById('group-count-badge');
+  if (badge) badge.textContent = String(cards.length);
 }
 
 function renderBoard() {
@@ -346,7 +386,7 @@ function renderBoard() {
       cell.classList.add('free-space', 'stamped');
       cell.innerHTML = `
         <div class="cell-title">${escapeHtml(card.freeText)}</div>
-        <div class="cell-footer"><span>⭐ 2027</span><span>Click to edit</span></div>
+        <div class="cell-footer"><span>⭐ 2027 · Click to edit</span></div>
       `;
     } else if (!pred) {
       cell.classList.add('empty');
@@ -354,6 +394,7 @@ function renderBoard() {
     } else {
       const cat = CATEGORY_MAP.get(pred.category);
       const spice = SPICE_LEVELS[pred.spice] || SPICE_LEVELS.plausible;
+      cell.style.setProperty('--cat-color', cat?.color || '#38bdf8');
       if (isStamped) cell.classList.add('stamped');
       cell.innerHTML = `
         <span class="cell-cat-dot" style="background:${cat?.color || '#38bdf8'};" title="${escapeHtml(cat?.label || '')}"></span>
@@ -425,6 +466,14 @@ function renderBoard() {
   const bingoPill = document.getElementById('stat-bingos');
   bingoPill.innerHTML = `BINGOs: <strong>${bingoCount}</strong>`;
   bingoPill.classList.toggle('bingo-hit', bingoCount > 0);
+
+  const progressFill = document.getElementById('card-progress-fill');
+  if (progressFill) {
+    const pct = mode === 'play'
+      ? Math.round((stampedCount / 25) * 100)
+      : Math.round((filledCount / 24) * 100);
+    progressFill.style.width = `${pct}%`;
+  }
 }
 
 function handleCellClick(idx) {
@@ -608,6 +657,9 @@ function renderAll() {
   renderSavedCardsBar();
   renderBoard();
   renderBank();
+  if (mode === 'group') {
+    groupManager.renderGroupView();
+  }
 }
 
 // =========================================================
@@ -871,6 +923,7 @@ function initEvents() {
   // Mode buttons
   document.getElementById('btn-mode-build').addEventListener('click', () => setMode('build'));
   document.getElementById('btn-mode-play').addEventListener('click', () => setMode('play'));
+  document.getElementById('btn-mode-group').addEventListener('click', () => setMode('group'));
 
   // Theme toggle
   const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
@@ -1134,6 +1187,60 @@ function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   document.getElementById('btn-theme').textContent = theme === 'dark' ? '☀️' : '🌙';
 }
+
+// =========================================================
+// Group Multiplayer Manager
+// =========================================================
+const groupManager = createGroupManager({
+  getCards: () => cards,
+  getActiveCard,
+  setActiveCard: (id) => {
+    activeCardId = id;
+    selectedSlot = null;
+    lastBingoCount = computeBingos(getActiveCard()).count;
+    saveState();
+  },
+  addImportedCard,
+  createSampleFriendCard: (name, presetId) => {
+    const friend = createEmptyCard(name);
+    const preset = PRESETS.find(p => p.id === presetId) || PRESETS[0];
+    const picked = preset.pick();
+    let pIdx = 0;
+    for (let i = 0; i < 25; i++) {
+      if (i === CENTER_IDX) continue;
+      friend.slots[i] = picked[pIdx++] || null;
+    }
+    friend.freeText = FREE_SPACE_SUGGESTIONS[Math.floor(Math.random() * FREE_SPACE_SUGGESTIONS.length)];
+    cards.push(friend);
+    saveState();
+    return friend;
+  },
+  deleteCardById: (id) => {
+    if (cards.length <= 1) return false;
+    cards = cards.filter(c => c.id !== id);
+    if (activeCardId === id) {
+      activeCardId = cards[0].id;
+      lastBingoCount = computeBingos(getActiveCard()).count;
+    }
+    saveState();
+    return true;
+  },
+  getPrediction,
+  computeBingos,
+  encodeCardToHash,
+  decodeCardFromHash,
+  saveState,
+  renderAll,
+  setMode,
+  showToast,
+  fireConfetti,
+  escapeHtml,
+  PREDICTIONS,
+  CATEGORY_MAP,
+  SPICE_LEVELS,
+  CENTER_IDX,
+  BINGO_LINES
+});
 
 // =========================================================
 // Boot

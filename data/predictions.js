@@ -48,6 +48,7 @@ export const PLAYERS = [
   { id: 'trump', name: 'Donald Trump', tag: 'White House / Policy', emoji: '🇺🇸' },
   { id: 'putin', name: 'Vladimir Putin', tag: 'Kremlin / Geopolitics', emoji: '🐻' },
   { id: 'robbins', name: 'Tony Robbins', tag: 'Longevity / Mindset', emoji: '🔥' },
+  { id: 'rogan', name: 'Joe Rogan', tag: 'JRE / UAPs / AI / Austin', emoji: '🎙️' },
   { id: 'others', name: 'Other Wildcards', tag: 'Xi, Dario, Demis, Zuck', emoji: '🃏' }
 ];
 
@@ -64,7 +65,9 @@ export const FREE_SPACE_SUGGESTIONS = [
   'FREE SPACE: AI Podcast Goes 4+ Hours',
   'FREE SPACE: Fourth Turning Mentioned on Mainstream TV',
   'FREE SPACE: "Have You Tried Asking AI?"',
-  'FREE SPACE: Emergency Group Chat Screenshot'
+  'FREE SPACE: Emergency Group Chat Screenshot',
+  'FREE SPACE: "Jamie, Pull That Up" on a Wild AI or UAP Clip',
+  'FREE SPACE: "It’s Entirely Possible" Followed by a 3-Hour Deep Dive'
 ];
 
 export const PREDICTIONS = [
@@ -727,6 +730,71 @@ export const PREDICTIONS = [
     detail: 'A viral clip of Tony telling stressed-out tech founders to "change your state, master the machine, stop living in fear" hits 20M+ views.'
   },
 
+  // --- JOE ROGAN (JRE / Austin / UAPs / AI) ---
+  {
+    id: 'p_rog01',
+    title: 'Rogan Hosts a Live 4-Hour JRE Interview With an Autonomous AI Agent',
+    category: 'players',
+    player: 'rogan',
+    spice: 'spicy',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'Joe sits across from a real-time voice/avatar AI agent (or AI clone of a historical figure) for a full 4+ hour episode that sparks an existential internet meltdown.'
+  },
+  {
+    id: 'p_rog02',
+    title: 'Pentagon UAP Whistleblower Drops Bombshell Footage Live on JRE',
+    category: 'players',
+    player: 'rogan',
+    spice: 'wildcard',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'A high-clearance defense insider bypasses traditional media and unveils never-before-seen UAP telemetry or video live in the Austin studio.'
+  },
+  {
+    id: 'p_rog03',
+    title: 'Viral 4-Hour "AI 2027 Takeoff" JRE Debate With Musk, Altman, or Kokotajlo',
+    category: 'players',
+    player: 'rogan',
+    spice: 'plausible',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'Joe moderates an epic, unscripted marathon debate on AGI timelines and recursive self-improvement that breaks podcast clip records.'
+  },
+  {
+    id: 'p_rog04',
+    title: '"Jamie, Pull That Up" Assisted by Real-Time Voice AI That Argues Back',
+    category: 'players',
+    player: 'rogan',
+    spice: 'spicy',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'Young Jamie tests a live AI producer/fact-checker on air—only for the AI to interrupt Joe mid-rant and spark a hilarious 20-minute argument.'
+  },
+  {
+    id: 'p_rog05',
+    title: 'Rogan Launches Flagship Austin Mothership Cold-Plunge & AI Longevity Club',
+    category: 'players',
+    player: 'rogan',
+    spice: 'plausible',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'Expanding his Austin comedy empire, Joe unveils a next-gen wellness/comedy campus featuring saunas, ice baths, elk meat, and AI biomarker labs.'
+  },
+  {
+    id: 'p_rog06',
+    title: 'Surprise World Leader on JRE Smashes 100M Views in 48 Hours',
+    category: 'players',
+    player: 'rogan',
+    spice: 'spicy',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'A sitting head of state or shock geopolitical figure drops into the Austin studio for a 3-hour hang that eclipses traditional broadcast ratings.'
+  },
+  {
+    id: 'p_rog07',
+    title: 'Joe Goes Full "Lost Civilization" After AI Archaeology Finds Göbekli Tepe Anomaly',
+    category: 'players',
+    player: 'rogan',
+    spice: 'unhinged',
+    source: 'Wildcard: Joe Rogan',
+    detail: 'Satellite LiDAR + AI uncovers a bizarre subterranean structure at Göbekli Tepe or the Nazca Lines—triggering a 3-part JRE ultraterrestrial marathon.'
+  },
+
   // --- OTHER WILDCARDS (Xi, Dario, Demis, Zuck) ---
   {
     id: 'p_oth01',
@@ -977,7 +1045,7 @@ export const PRESETS = [
   {
     id: 'players',
     name: '🎭 Main Character Syndrome',
-    description: 'All about the wildcards: Jensen, Elon, Sam Altman, Trump, Putin, Tony Robbins & friends.',
+    description: 'All about the wildcards: Jensen, Elon, Sam Altman, Trump, Putin, Tony Robbins, Joe Rogan & friends.',
     pick: () => {
       const pool = PREDICTIONS.filter(p => p.category === 'players').map(p => p.id);
       return [...pool].sort(() => Math.random() - 0.5).slice(0, 24);
@@ -990,9 +1058,29 @@ export const PRESETS = [
     pick: () => {
       const pool = [
         ...PREDICTIONS.filter(p => p.category === 'conspiracy').map(p => p.id),
-        'p_tru05','p_jen01','p_elo03','p_put04','p_rob05','ai15'
+        'p_rog02','p_rog07','p_tru05','p_jen01','p_elo03','p_put04','p_rob05','ai15'
       ];
-      return [...new Set(pool)].slice(0, 24).sort(() => Math.random() - 0.5);
+      return [...new Set(pool)].sort(() => Math.random() - 0.5).slice(0, 24);
+    }
+  },
+  {
+    id: 'podcast-circuit',
+    name: '🎙️ Podcast & Wildcards',
+    description: 'Moonshots, Joe Rogan, Tony Robbins, AI debates, UAPs & longevity.',
+    pick: () => {
+      const pickRandom = (ids, n) => [...ids].sort(() => Math.random() - 0.5).slice(0, n);
+      const rogan = PREDICTIONS.filter(p => p.player === 'rogan').map(p => p.id);
+      const robbins = PREDICTIONS.filter(p => p.player === 'robbins').map(p => p.id);
+      const moonshots = PREDICTIONS.filter(p => p.category === 'moonshots').map(p => p.id);
+      const aiDebate = ['ai01','ai02','ai06','ai14','ai15','p_elo03','p_alt02'];
+      const uapChaos = ['cw01','cw02','cw05','cw09','cw10','cw11','cw16','p_tru05'];
+      return [
+        ...pickRandom(rogan, 5),
+        ...pickRandom(robbins, 4),
+        ...pickRandom(moonshots, 5),
+        ...pickRandom(aiDebate, 5),
+        ...pickRandom(uapChaos, 5)
+      ].sort(() => Math.random() - 0.5);
     }
   }
 ];

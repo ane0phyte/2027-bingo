@@ -30,6 +30,9 @@
         <button id="btn-mode-play" class="mode-btn" role="tab" aria-selected="false">
           🎯 Play &amp; Track 2027
         </button>
+        <button id="btn-mode-group" class="mode-btn" role="tab" aria-selected="false">
+          👥 Group Arena <span id="group-count-badge" class="mode-badge">1</span>
+        </button>
       </div>
 
       <div class="topbar-actions">
@@ -68,6 +71,10 @@
           <span class="stat-pill" id="stat-stamped">Stamped: <strong>1/25</strong></span>
           <span class="stat-pill" id="stat-bingos">BINGOs: <strong>0</strong></span>
         </div>
+      </div>
+
+      <div class="card-progress-bar" aria-hidden="true">
+        <div id="card-progress-fill" class="card-progress-fill" style="width: 0%;"></div>
       </div>
 
       <div id="preset-strip" class="preset-strip">
@@ -121,7 +128,7 @@
           id="bank-search"
           class="search-input"
           type="search"
-          placeholder="Search AI 2027, Jensen, Putin, aliens, Tony Robbins..."
+          placeholder="Search AI 2027, Joe Rogan, Jensen, Putin, aliens, Tony Robbins..."
           aria-label="Search predictions"
         />
         <select id="spice-filter" class="spice-select" aria-label="Filter by spice level">
@@ -145,6 +152,9 @@
         <!-- Populated by JS -->
       </div>
     </aside>
+
+    <!-- GROUP MULTIPLAYER ARENA VIEW -->
+    <section id="group-view" class="group-view hidden" aria-label="Group Multiplayer Arena"></section>
   </main>
 
   <!-- TILE INSPECT / STAMP MODAL -->
