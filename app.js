@@ -544,7 +544,7 @@ function renderFilters() {
   const playerBar = document.getElementById('player-subbar');
   if (activeCategory === 'players') {
     playerBar.classList.remove('hidden');
-    playerBar.innerHTML = '';
+    playerBar.innerHTML = '<span class="filter-group-label">Player:</span>';
     const allP = document.createElement('button');
     allP.className = 'filter-pill' + (activePlayer === 'all' ? ' active' : '');
     allP.style.setProperty('--pill-color', '#c084fc');
@@ -573,10 +573,20 @@ function renderFilters() {
     playerBar.classList.add('hidden');
   }
 
-  // Cross-cutting Vibe & Quick Utility bar
+  // Cross-cutting Vibe bar
   const vibeBar = document.getElementById('vibe-bar');
   if (vibeBar) {
     vibeBar.innerHTML = '';
+    const anyVibe = document.createElement('button');
+    anyVibe.className = 'filter-pill vibe-pill' + (activeTone === 'all' ? ' active' : '');
+    anyVibe.textContent = 'Any Vibe';
+    anyVibe.addEventListener('click', () => {
+      activeTone = 'all';
+      renderFilters();
+      renderBank();
+    });
+    vibeBar.appendChild(anyVibe);
+
     for (const t of TONES) {
       const btn = document.createElement('button');
       btn.className = 'filter-pill vibe-pill' + (activeTone === t.id ? ' active' : '');
@@ -590,7 +600,12 @@ function renderFilters() {
       });
       vibeBar.appendChild(btn);
     }
+  }
 
+  // View & Sort controls bar
+  const viewBar = document.getElementById('view-bar');
+  if (viewBar) {
+    viewBar.innerHTML = '';
     const unpickedBtn = document.createElement('button');
     unpickedBtn.className = 'filter-pill vibe-pill' + (hideOnCard ? ' active' : '');
     unpickedBtn.style.setProperty('--pill-color', '#22c55e');
@@ -601,7 +616,7 @@ function renderFilters() {
       renderFilters();
       renderBank();
     });
-    vibeBar.appendChild(unpickedBtn);
+    viewBar.appendChild(unpickedBtn);
 
     const sortBtn = document.createElement('button');
     sortBtn.className = 'filter-pill vibe-pill' + (sortOrder !== 'default' ? ' active' : '');
@@ -616,7 +631,31 @@ function renderFilters() {
       renderFilters();
       renderBank();
     });
-    vibeBar.appendChild(sortBtn);
+    viewBar.appendChild(sortBtn);
+
+    const hasFilters = activeCategory !== 'all' || activePlayer !== 'all' || activeTone !== 'all' || activeSpice !== 'all' || hideOnCard || sortOrder !== 'default' || searchQuery.trim() !== '';
+    if (hasFilters) {
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'filter-pill vibe-pill reset-pill';
+      resetBtn.textContent = '✕ Reset';
+      resetBtn.title = 'Clear all active filters';
+      resetBtn.addEventListener('click', () => {
+        activeCategory = 'all';
+        activePlayer = 'all';
+        activeTone = 'all';
+        activeSpice = 'all';
+        hideOnCard = false;
+        sortOrder = 'default';
+        searchQuery = '';
+        const searchEl = document.getElementById('bank-search');
+        const spiceEl = document.getElementById('spice-filter');
+        if (searchEl) searchEl.value = '';
+        if (spiceEl) spiceEl.value = 'all';
+        renderFilters();
+        renderBank();
+      });
+      viewBar.appendChild(resetBtn);
+    }
   }
 }
 
@@ -1154,11 +1193,13 @@ function initEvents() {
   // Bank search & spice
   document.getElementById('bank-search').addEventListener('input', (e) => {
     searchQuery = e.target.value;
+    renderFilters();
     renderBank();
   });
 
   document.getElementById('spice-filter').addEventListener('change', (e) => {
     activeSpice = e.target.value;
+    renderFilters();
     renderBank();
   });
 

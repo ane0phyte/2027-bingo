@@ -853,27 +853,60 @@ textarea:focus-visible {
   border-color: var(--border-strong);
 }
 
-.filter-pills {
+.filter-group {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 7px;
 }
 
-.vibe-bar {
+.filter-group-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  min-width: 44px;
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.filter-pills {
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
-  margin-bottom: 8px;
+  flex: 1;
+}
+
+.vibe-group {
   padding: 6px 8px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  background: color-mix(in srgb, var(--bg-card) 62%, transparent);
   border: 1px dashed var(--border);
+}
+
+.vibe-bar,
+.view-bar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  flex: 1;
 }
 
 .vibe-pill {
   font-size: 0.7rem;
   padding: 4px 8px;
+}
+
+.reset-pill {
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fb7185;
+}
+
+.reset-pill:hover {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #fb7185;
 }
 
 .filter-pill {
