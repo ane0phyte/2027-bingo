@@ -8,12 +8,12 @@ An interactive **2027 World Predictions Bingo Card Builder & Live Tracker** insp
 
 ## ✨ Features
 
-- **Curated 2027 Prediction Bank (104 researched predictions):**
-  - 🤖 **AI 2027** — Superhuman Coder, recursive AI R&D takeoff, DeepCent, weight theft, alignment faking, whistleblowers, and oversight committees.
-  - 🚀 **Moonshots & Abundance** — *Solve Everything* Phase 1 milestones, 1-person $1B "AI CEO" companies, humanoid robots, longevity, fusion, and AI-designed drugs.
-  - 🌀 **The Fourth Turning** — Neil Howe’s Crisis climax: debt/bond shocks, institutional fractures, K-shaped economy / UBI debates, Taiwan & cyber blackouts.
-  - 🎭 **Key Player Subsections** — Dedicated filterable wildcard categories for **Jensen Huang (Nvidia)**, **Elon Musk**, **Sam Altman**, **Donald Trump**, **Vladimir Putin**, **Tony Robbins**, **Joe Rogan (JRE)**, and **Other Wildcards** (Xi Jinping, Dario Amodei, Demis Hassabis, Mark Zuckerberg).
-  - 🛸 **Wild & Unhinged** — Alien/UAP disclosure, Jesus returning, WWIII trends, rogue AI memecoins, secret billionaire bunkers, and simulation glitches.
+- **Curated 2027 Prediction Bank (69 sharp, non-overlapping predictions):**
+  - 🤖 **AI & Compute Lockdown** — AI 2027 takeoff milestones plus private GPU ownership restrictions, open-weights bans over bio-risk, cloud compute KYC, and consumer hardware caps.
+  - 🧬 **Bio, Aging & Tech Leaps** — **CMLase** age-repair enzyme human trials, 10+ year biological age reversal, AI reverse genetic engineering, DIY rejuvenation, mRNA cancer vaccines, humanoid robots, fusion, and BCIs.
+  - 🌍 **Fourth Turning & World** — Big unmistakable macro/geopolitical shocks: U.S. debt panic, Taiwan blockade, 24h+ grid blackout, Federal UBI, Gold \$6,000/oz, BTC \$150K, and #WWIII scares.
+  - 🎭 **Wildcard Players** — 3 punchy, distinct cards each for **Jensen Huang**, **Elon Musk**, **Sam Altman**, **Donald Trump**, **Vladimir Putin**, **Tony Robbins**, and **Joe Rogan**.
+  - 🛸 **Aliens & Wild Chaos** — 6 dedicated alien/UAP cards (**Open Contact**, **Nordics**, **Mantids**, official White House disclosure, live non-human craft, lost-civilization UAP links) plus Jesus returning, rogue AI crypto tokens, billionaire bunker leaks, and simulation glitches.
 - **Three Modes:**
   - **🛠️ Build Card Mode:** Browse, search, filter by theme/player/spice level, apply one-click Quick Mix presets (including `🎙️ Podcast & Wildcards`), drag-and-drop tiles to reorder, customize your center **FREE SPACE**, or add your own custom predictions.
   - **🎯 Play & Track 2027 Mode:** Stamp squares throughout 2027 with the date it happened and receipts/notes, with automatic BINGO row/column/diagonal detection + confetti!

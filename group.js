@@ -4,7 +4,7 @@ const DEMO_FRIENDS = [
   { name: 'Alex (AI Takeoff)', presetId: 'ai-takeoff' },
   { name: 'Maya (Moonshots)', presetId: 'moonshots' },
   { name: 'Devon (Full Chaos)', presetId: 'unhinged' },
-  { name: 'Sam (Podcast Mix)', presetId: 'podcast-circuit' },
+  { name: 'Sam (Balanced Chaos)', presetId: 'balanced' },
   { name: 'Jordan (Fourth Turning)', presetId: 'fourth-turning' },
   { name: 'Riley (Main Characters)', presetId: 'players' }
 ];
