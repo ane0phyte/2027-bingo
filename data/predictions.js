@@ -52,11 +52,18 @@ export const PLAYERS = [
 ];
 
 export const SPICE_LEVELS = {
-  plausible: { label: 'Plausible', emoji: '🟢', color: '#22c55e' },
-  spicy:     { label: 'Spicy',     emoji: '🟠', color: '#f97316' },
-  wildcard:  { label: 'Wildcard',  emoji: '🟣', color: '#a855f7' },
-  unhinged:  { label: 'Unhinged',  emoji: '🔴', color: '#f43f5e' }
+  plausible: { label: 'Plausible', emoji: '🟢', color: '#22c55e', rank: 1 },
+  spicy:     { label: 'Spicy',     emoji: '🟠', color: '#f97316', rank: 2 },
+  wildcard:  { label: 'Wildcard',  emoji: '🟣', color: '#a855f7', rank: 3 },
+  unhinged:  { label: 'Unhinged',  emoji: '🔴', color: '#f43f5e', rank: 4 }
 };
+
+export const TONES = [
+  { id: 'optimistic', label: 'Breakthrough', emoji: '☀️', color: '#34d399', description: 'Hopeful leaps: curing aging, fusion, cancer vaccines, scientific breakthroughs.' },
+  { id: 'disruptive', label: 'Disruption',   emoji: '⚡', color: '#38bdf8', description: 'Massive shifts: IPOs, layoffs, AI laws, compute rules, market surges & feuds.' },
+  { id: 'crisis',     label: 'Crisis',       emoji: '🚨', color: '#f97316', description: 'Hard shocks: debt panics, blackouts, Taiwan, bio-panics, GPU bans & #WWIII.' },
+  { id: 'fun',        label: 'Wild & Fun',   emoji: '🍿', color: '#c084fc', description: 'Aliens, Nordics, Mantids, JRE stunts, Second Coming, mammoths & chaos.' }
+];
 
 export const FREE_SPACE_SUGGESTIONS = [
   'FREE SPACE: "We Are So Back / It’s So Over" (Same Week)',
@@ -175,6 +182,30 @@ export const PREDICTIONS = [
     source: 'Hardware Lockdown',
     detail: 'Chipmakers ship mandatory firmware/silicon caps on consumer PCs so everyday buyers stay stuck near current local AI performance.'
   },
+  {
+    id: 'ai17',
+    title: 'Congress Passes Binding Federal AI & Compute Control Act',
+    category: 'ai2027',
+    spice: 'plausible',
+    source: 'U.S. Congress / AI 2027',
+    detail: 'U.S. lawmakers pass landmark federal legislation imposing mandatory compute caps, safety approvals, and reporting thresholds on frontier AI.'
+  },
+  {
+    id: 'ai23',
+    title: 'Major Social Platform Requires Biometric ID to Post',
+    category: 'ai2027',
+    spice: 'plausible',
+    source: 'Dead Internet / Proof of Human',
+    detail: 'To combat swarms of indistinguishable AI bots, a top global social network mandates biometric proof-of-humanity verification to post.'
+  },
+  {
+    id: 'ai24',
+    title: 'First Country Grants Formal Legal "AI Rights" or Personhood',
+    category: 'ai2027',
+    spice: 'wildcard',
+    source: 'AI Society / Law',
+    detail: 'A national parliament or court formally recognizes legal standing, welfare protections, or limited personhood for advanced AI systems.'
+  },
 
   // =========================================================
   // 2. BIO, AGING & TECH LEAPS (12 bold breakthroughs)
@@ -275,6 +306,22 @@ export const PREDICTIONS = [
     source: 'Neuralink & Rivals',
     detail: 'Next-gen wireless BCI clinical trials achieve real-time thought-to-speech output at 100+ words per minute.'
   },
+  {
+    id: 'ms15',
+    title: 'First Fully AI-Generated Movie Hits #1 on Streaming or Box Office',
+    category: 'moonshots',
+    spice: 'spicy',
+    source: 'Media Disruption',
+    detail: 'A feature-length film produced end-to-end with generative AI video & audio claims the #1 global streaming or box-office spot.'
+  },
+  {
+    id: 'ms16',
+    title: 'Pro Sports Team Uses an AI Coach to Call Live Plays',
+    category: 'moonshots',
+    spice: 'plausible',
+    source: 'Sports / AI',
+    detail: 'A major professional franchise publicly adopts a real-time AI tactical assistant to call live in-game plays or strategy.'
+  },
 
   // =========================================================
   // 3. FOURTH TURNING & WORLD SHOCKS (10 big macro events)
@@ -358,6 +405,14 @@ export const PREDICTIONS = [
     spice: 'spicy',
     source: 'Geopolitics',
     detail: 'A terrifying geopolitical flashpoint makes #WWIII trend worldwide for 3 straight days (fingers crossed it de-escalates!).'
+  },
+  {
+    id: 'ft13',
+    title: 'China Beats the U.S. to a Crewed Lunar Landing Milestone',
+    category: 'fourth-turning',
+    spice: 'spicy',
+    source: 'Space Race 2027',
+    detail: 'China’s lunar program surges ahead of Artemis delays, achieving a headline-grabbing crewed Moon mission milestone first.'
   },
 
   // =========================================================
@@ -619,6 +674,14 @@ export const PREDICTIONS = [
     detail: 'AI satellite & LiDAR scans uncover an undeniable anomalous structure beneath Göbekli Tepe, Antarctica, or the ocean floor.'
   },
   {
+    id: 'al05',
+    title: 'Astronomers Detect an Artificial Technosignature From Deep Space',
+    category: 'conspiracy',
+    spice: 'unhinged',
+    source: 'SETI / Cosmic',
+    detail: 'Radio telescopes or JWST announce a confirmed, non-natural artificial signal or megastructure signature from another star system.'
+  },
+  {
     id: 'cw03',
     title: 'Jesus Returns (The Literal Second Coming)',
     category: 'conspiracy',
@@ -675,6 +738,30 @@ export const PREDICTIONS = [
     detail: 'De-extinction biotech reveals a real, living mammoth-engineered calf—prompting immediate Jurassic Park memes worldwide.'
   }
 ];
+
+// Cross-cutting Vibe / Outcome tags for orthogonal filtering across all categories
+const TONE_BY_ID = {
+  // Optimistic / Breakthrough
+  bio01: 'optimistic', ms10: 'optimistic', bio03: 'optimistic', ms07: 'optimistic',
+  ms06: 'optimistic', ms01: 'optimistic', ms02: 'optimistic', ms04: 'optimistic',
+  ms11: 'optimistic', ms09: 'optimistic', ms14: 'optimistic', p_elo06: 'optimistic',
+  p_rob01: 'optimistic', p_rob02: 'optimistic', p_rob03: 'optimistic',
+  // Crisis / Dystopian
+  ai15: 'crisis', ai04: 'crisis', ai12: 'crisis', ai19: 'crisis', ai20: 'crisis',
+  ai22: 'crisis', bio02: 'crisis', ft01: 'crisis', ft02: 'crisis', ft04: 'crisis',
+  ft05: 'crisis', ft08: 'crisis', cw04: 'crisis', p_jen01: 'crisis', p_jen02: 'crisis',
+  p_put02: 'crisis', p_put04: 'crisis', p_put05: 'crisis', cw08: 'crisis',
+  // Wild & Fun
+  al01: 'fun', cw01: 'fun', al02: 'fun', al03: 'fun', cw02: 'fun', al04: 'fun',
+  al05: 'fun', cw03: 'fun', cw05: 'fun', cw06: 'fun', cw07: 'fun', cw09: 'fun',
+  cw10: 'fun', p_rog01: 'fun', p_rog02: 'fun', p_rog06: 'fun', ms15: 'fun',
+  ms16: 'fun', ai24: 'fun'
+  // Everything else (major structural shifts, IPOs, laws, KYC, tariffs, feuds, BTC/Gold) -> 'disruptive'
+};
+
+for (const p of PREDICTIONS) {
+  if (!p.tone) p.tone = TONE_BY_ID[p.id] || 'disruptive';
+}
 
 export const PRESETS = [
   {

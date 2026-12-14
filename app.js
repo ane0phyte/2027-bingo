@@ -2,6 +2,7 @@ import {
   CATEGORIES,
   PLAYERS,
   SPICE_LEVELS,
+  TONES,
   FREE_SPACE_SUGGESTIONS,
   PREDICTIONS,
   PRESETS
@@ -36,17 +37,21 @@ const BINGO_LINES = [
 
 const PREDICTION_MAP = new Map(PREDICTIONS.map(p => [p.id, p]));
 const CATEGORY_MAP = new Map(CATEGORIES.map(c => [c.id, c]));
+const TONE_MAP = new Map(TONES.map(t => [t.id, t]));
 
 // =========================================================
 // State
 // =========================================================
 let cards = [];
 let activeCardId = null;
-let mode = 'build'; // 'build' | 'play'
+let mode = 'build'; // 'build' | 'play' | 'group'
 let selectedSlot = null;
 let activeCategory = 'all';
 let activePlayer = 'all';
 let activeSpice = 'all';
+let activeTone = 'all';
+let hideOnCard = false;
+let sortOrder = 'default'; // 'default' | 'plausible' | 'wildest'
 let searchQuery = '';
 let modalCellIdx = null;
 let lastBingoCount = 0;
@@ -567,6 +572,52 @@ function renderFilters() {
   } else {
     playerBar.classList.add('hidden');
   }
+
+  // Cross-cutting Vibe & Quick Utility bar
+  const vibeBar = document.getElementById('vibe-bar');
+  if (vibeBar) {
+    vibeBar.innerHTML = '';
+    for (const t of TONES) {
+      const btn = document.createElement('button');
+      btn.className = 'filter-pill vibe-pill' + (activeTone === t.id ? ' active' : '');
+      btn.style.setProperty('--pill-color', t.color);
+      btn.textContent = `${t.emoji} ${t.label}`;
+      btn.title = t.description;
+      btn.addEventListener('click', () => {
+        activeTone = activeTone === t.id ? 'all' : t.id;
+        renderFilters();
+        renderBank();
+      });
+      vibeBar.appendChild(btn);
+    }
+
+    const unpickedBtn = document.createElement('button');
+    unpickedBtn.className = 'filter-pill vibe-pill' + (hideOnCard ? ' active' : '');
+    unpickedBtn.style.setProperty('--pill-color', '#22c55e');
+    unpickedBtn.textContent = '👁️ Unpicked Only';
+    unpickedBtn.title = 'Hide predictions already placed on your board';
+    unpickedBtn.addEventListener('click', () => {
+      hideOnCard = !hideOnCard;
+      renderFilters();
+      renderBank();
+    });
+    vibeBar.appendChild(unpickedBtn);
+
+    const sortBtn = document.createElement('button');
+    sortBtn.className = 'filter-pill vibe-pill' + (sortOrder !== 'default' ? ' active' : '');
+    sortBtn.style.setProperty('--pill-color', '#38bdf8');
+    sortBtn.textContent =
+      sortOrder === 'plausible' ? '🟢 Plausible First' :
+      sortOrder === 'wildest'   ? '🔴 Wildest First' :
+      '↕️ Sort: Default';
+    sortBtn.title = 'Cycle sort order: Default → Most Plausible → Wildest First';
+    sortBtn.addEventListener('click', () => {
+      sortOrder = sortOrder === 'default' ? 'plausible' : sortOrder === 'plausible' ? 'wildest' : 'default';
+      renderFilters();
+      renderBank();
+    });
+    vibeBar.appendChild(sortBtn);
+  }
 }
 
 function getAllBankPredictions(card) {
@@ -584,12 +635,20 @@ function renderBank() {
     if (activeCategory !== 'all' && p.category !== activeCategory) return false;
     if (activeCategory === 'players' && activePlayer !== 'all' && p.player !== activePlayer) return false;
     if (activeSpice !== 'all' && p.spice !== activeSpice) return false;
+    if (activeTone !== 'all' && (p.tone || 'disruptive') !== activeTone) return false;
+    if (hideOnCard && onBoardSet.has(p.id)) return false;
     if (q) {
-      const hay = `${p.title} ${p.detail || ''} ${p.source || ''} ${p.player || ''}`.toLowerCase();
+      const hay = `${p.title} ${p.detail || ''} ${p.source || ''} ${p.player || ''} ${p.tone || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
+
+  if (sortOrder === 'plausible') {
+    items.sort((a, b) => (SPICE_LEVELS[a.spice]?.rank || 2) - (SPICE_LEVELS[b.spice]?.rank || 2));
+  } else if (sortOrder === 'wildest') {
+    items.sort((a, b) => (SPICE_LEVELS[b.spice]?.rank || 2) - (SPICE_LEVELS[a.spice]?.rank || 2));
+  }
 
   document.getElementById('bank-count').textContent = `(${items.length})`;
   listEl.innerHTML = '';
@@ -603,6 +662,7 @@ function renderBank() {
     const isOnBoard = onBoardSet.has(p.id);
     const cat = CATEGORY_MAP.get(p.category);
     const spice = SPICE_LEVELS[p.spice] || SPICE_LEVELS.plausible;
+    const tone = TONE_MAP.get(p.tone);
 
     const item = document.createElement('div');
     item.className = 'bank-item' + (isOnBoard ? ' on-board' : '');
@@ -615,6 +675,7 @@ function renderBank() {
       <div class="bank-item-tags">
         <span class="mini-tag" style="border-color:${cat?.color || 'var(--border)'};">${cat?.emoji || '✨'} ${escapeHtml(cat?.label || p.category)}</span>
         <span class="mini-tag">${spice.emoji} ${spice.label}</span>
+        ${tone ? `<span class="mini-tag">${tone.emoji} ${tone.label}</span>` : ''}
         ${p.source ? `<span class="mini-tag">${escapeHtml(p.source)}</span>` : ''}
       </div>
     `;

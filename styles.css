@@ -860,6 +860,22 @@ textarea:focus-visible {
   margin-bottom: 8px;
 }
 
+.vibe-bar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-card) 68%, transparent);
+  border: 1px dashed var(--border);
+}
+
+.vibe-pill {
+  font-size: 0.7rem;
+  padding: 4px 8px;
+}
+
 .filter-pill {
   border: 1px solid var(--border);
   background: var(--bg-card);
