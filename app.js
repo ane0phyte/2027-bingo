@@ -602,6 +602,34 @@ function renderFilters() {
     }
   }
 
+  // Spice / Likelihood pills bar (unified with Topic & Vibe)
+  const spiceBar = document.getElementById('spice-bar');
+  if (spiceBar) {
+    spiceBar.innerHTML = '';
+    const anySpice = document.createElement('button');
+    anySpice.className = 'filter-pill vibe-pill' + (activeSpice === 'all' ? ' active' : '');
+    anySpice.textContent = 'Any Spice';
+    anySpice.addEventListener('click', () => {
+      activeSpice = 'all';
+      renderFilters();
+      renderBank();
+    });
+    spiceBar.appendChild(anySpice);
+
+    for (const [id, info] of Object.entries(SPICE_LEVELS)) {
+      const btn = document.createElement('button');
+      btn.className = 'filter-pill vibe-pill' + (activeSpice === id ? ' active' : '');
+      btn.style.setProperty('--pill-color', info.color);
+      btn.textContent = `${info.emoji} ${info.label}`;
+      btn.addEventListener('click', () => {
+        activeSpice = activeSpice === id ? 'all' : id;
+        renderFilters();
+        renderBank();
+      });
+      spiceBar.appendChild(btn);
+    }
+  }
+
   // View & Sort controls bar
   const viewBar = document.getElementById('view-bar');
   if (viewBar) {
@@ -648,9 +676,7 @@ function renderFilters() {
         sortOrder = 'default';
         searchQuery = '';
         const searchEl = document.getElementById('bank-search');
-        const spiceEl = document.getElementById('spice-filter');
         if (searchEl) searchEl.value = '';
-        if (spiceEl) spiceEl.value = 'all';
         renderFilters();
         renderBank();
       });
@@ -1190,15 +1216,9 @@ function initEvents() {
     showToast('Card deleted.');
   });
 
-  // Bank search & spice
+  // Bank search
   document.getElementById('bank-search').addEventListener('input', (e) => {
     searchQuery = e.target.value;
-    renderFilters();
-    renderBank();
-  });
-
-  document.getElementById('spice-filter').addEventListener('change', (e) => {
-    activeSpice = e.target.value;
     renderFilters();
     renderBank();
   });

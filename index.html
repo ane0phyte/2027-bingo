@@ -131,13 +131,6 @@
           placeholder="Search CMLase, GPU lockdown, Nordics, Mantids, Joe Rogan, Elon..."
           aria-label="Search predictions"
         />
-        <select id="spice-filter" class="spice-select" aria-label="Filter by spice level">
-          <option value="all">All Spice</option>
-          <option value="plausible">🟢 Plausible</option>
-          <option value="spicy">🟠 Spicy</option>
-          <option value="wildcard">🟣 Wildcard</option>
-          <option value="unhinged">🔴 Unhinged</option>
-        </select>
       </div>
 
       <div class="filter-group">
@@ -154,6 +147,13 @@
       <div class="filter-group vibe-group">
         <span class="filter-group-label">Vibe:</span>
         <div id="vibe-bar" class="vibe-bar" aria-label="Filter by vibe">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="filter-group spice-group">
+        <span class="filter-group-label">Spice:</span>
+        <div id="spice-bar" class="vibe-bar" aria-label="Filter by spice level">
           <!-- Populated by JS -->
         </div>
       </div>

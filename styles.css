@@ -878,11 +878,12 @@ textarea:focus-visible {
   flex: 1;
 }
 
-.vibe-group {
-  padding: 6px 8px;
+.vibe-group,
+.spice-group {
+  padding: 5px 8px;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--bg-card) 62%, transparent);
-  border: 1px dashed var(--border);
+  background: color-mix(in srgb, var(--bg-card) 58%, transparent);
+  border: 1px solid var(--border);
 }
 
 .vibe-bar,
